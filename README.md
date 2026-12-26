@@ -99,4 +99,5 @@ Built with creativity, passion, and attention to detail.
 ### ✨ Lumiere Luxury Salon
 
 ⭐ If you like this project, consider giving the repository a star!
+
 **Where Beauty Meets Elegance.**
