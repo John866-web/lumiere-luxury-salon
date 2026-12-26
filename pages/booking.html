@@ -1,0 +1,457 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Book Appointment | LUMIÈRE Beauty Studio</title>
+
+    <meta name="description" content="Reserve your personalised beauty experience at LUMIÈRE.">
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <style>
+        .booking-hero {
+            padding: 85px 7%;
+            background: var(--dark);
+            color: white;
+            text-align: center;
+        }
+
+        .booking-hero h1 {
+            font-size: clamp(42px, 6vw, 65px);
+        }
+
+        .booking-hero h1 em {
+            color: #c4a477;
+        }
+
+        .booking-hero p:last-child {
+            color: #c5beb4;
+            margin-top: 15px;
+            font-size: 13px;
+        }
+
+        .booking-layout {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 45px;
+            max-width: 1150px;
+            margin: auto;
+            padding: 80px 7%;
+            align-items: start;
+        }
+
+        .booking-form-container {
+            background: var(--paper);
+            padding: 40px;
+            border: 1px solid var(--line);
+        }
+
+        .form-heading {
+            margin-bottom: 30px;
+        }
+
+        .form-heading h2 {
+            font-size: 34px;
+        }
+
+        .form-heading p {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        .booking-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px;
+            background: var(--bg);
+            border: 1px solid var(--line);
+            color: var(--ink);
+            font-family: var(--sans);
+            font-size: 12px;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--gold);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .booking-submit {
+            grid-column: 1 / -1;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .booking-message {
+            grid-column: 1 / -1;
+            padding: 15px;
+            font-size: 12px;
+            display: none;
+        }
+
+        .booking-message.success {
+            display: block;
+            background: #e4f2e5;
+            color: #245d2b;
+        }
+
+        .booking-message.error {
+            display: block;
+            background: #f8e4e2;
+            color: #9b3028;
+        }
+
+        .booking-sidebar {
+            background: var(--dark);
+            color: white;
+            padding: 32px;
+        }
+
+        .booking-sidebar h3 {
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .booking-sidebar p {
+            color: #c5beb4;
+            font-size: 12px;
+            margin-bottom: 20px;
+        }
+
+        .booking-feature {
+            padding: 17px 0;
+            border-top: 1px solid #48453e;
+        }
+
+        .booking-feature strong {
+            display: block;
+            color: #c4a477;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .booking-feature span {
+            color: #c5beb4;
+            font-size: 11px;
+        }
+
+        .booking-notice {
+            margin-top: 20px;
+            font-size: 10px;
+            color: #aaa39a;
+            line-height: 1.8;
+        }
+
+        @media(max-width: 850px) {
+            .booking-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 550px) {
+            .booking-layout {
+                padding: 55px 5%;
+            }
+
+            .booking-form-container {
+                padding: 24px 18px;
+            }
+
+            .booking-form {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full,
+            .booking-submit,
+            .booking-message {
+                grid-column: auto;
+            }
+
+            .booking-hero {
+                padding: 65px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="site-header">
+
+    <a href="../index.html" class="brand">
+        <span class="brand-mark">L</span>
+        <span>LUMIÈRE<small>BEAUTY STUDIO</small></span>
+    </a>
+
+    <button class="menu-toggle" aria-label="Toggle navigation">☰</button>
+
+    <nav class="main-nav">
+        <a href="../index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="about.html">Our Story</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+        <button class="theme-toggle" aria-label="Toggle theme">◐</button>
+        <a href="booking.html" class="btn btn-small">Book Appointment ↗</a>
+    </div>
+
+</header>
+
+
+<main>
+
+    <section class="booking-hero">
+        <p class="eyebrow">YOUR LUMIÈRE EXPERIENCE</p>
+
+        <h1>Reserve your<br><em>moment.</em></h1>
+
+        <p>A little time for yourself begins with a simple reservation.</p>
+    </section>
+
+
+    <section class="booking-layout">
+
+        <!-- BOOKING FORM -->
+
+        <div class="booking-form-container">
+
+            <div class="form-heading">
+                <p class="eyebrow">APPOINTMENT DETAILS</p>
+                <h2>Let's plan your visit.</h2>
+                <p>Complete the details below to send your appointment request.</p>
+            </div>
+
+            <form class="booking-form" id="bookingForm">
+
+                <div class="form-group full">
+                    <label for="name">FULL NAME *</label>
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Enter your full name"
+                        minlength="2"
+                        maxlength="70"
+                        autocomplete="name"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="email">EMAIL ADDRESS *</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="your@email.com"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">PHONE NUMBER *</label>
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        placeholder="10-digit phone number"
+                        inputmode="numeric"
+                        pattern="[0-9]{10}"
+                        maxlength="10"
+                        required
+                    >
+                </div>
+
+                <div class="form-group full">
+                    <label for="service">SELECT SERVICE *</label>
+
+                    <select id="service" name="service" required>
+                        <option value="">Choose your service</option>
+                        <option value="Haircut">Haircut & Styling — ₹799</option>
+                        <option value="Hair Colour">Hair Colour — ₹1,999</option>
+                        <option value="Hair Spa">Hair Spa — ₹1,299</option>
+                        <option value="Classic Facial">Classic Facial — ₹999</option>
+                        <option value="Deep Cleansing">Deep Cleansing — ₹1,499</option>
+                        <option value="Hydration Ritual">Hydration Ritual — ₹1,799</option>
+                        <option value="Party Makeup">Party Makeup — ₹1,499</option>
+                        <option value="Bridal Makeup">Bridal Makeup — ₹7,999</option>
+                        <option value="Manicure">Manicure — ₹699</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="date">PREFERRED DATE *</label>
+                    <input
+                        type="date"
+                        id="date"
+                        name="date"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="time">PREFERRED TIME *</label>
+
+                    <select id="time" name="time" required>
+                        <option value="">Choose a time</option>
+                        <option value="10:00 AM">10:00 AM</option>
+                        <option value="11:00 AM">11:00 AM</option>
+                        <option value="12:00 PM">12:00 PM</option>
+                        <option value="01:00 PM">01:00 PM</option>
+                        <option value="02:00 PM">02:00 PM</option>
+                        <option value="03:00 PM">03:00 PM</option>
+                        <option value="04:00 PM">04:00 PM</option>
+                        <option value="05:00 PM">05:00 PM</option>
+                    </select>
+                </div>
+
+                <div class="form-group full">
+                    <label for="notes">SPECIAL REQUESTS (OPTIONAL)</label>
+
+                    <textarea
+                        id="notes"
+                        name="notes"
+                        maxlength="500"
+                        placeholder="Tell us anything we should know before your visit..."
+                    ></textarea>
+                </div>
+
+                <div class="booking-message" id="bookingMessage"
+                     role="status" aria-live="polite"></div>
+
+                <button type="submit" class="btn booking-submit">
+                    Submit Appointment Request ↗
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <!-- SIDEBAR -->
+
+        <aside class="booking-sidebar">
+
+            <p class="eyebrow">THE LUMIÈRE PROMISE</p>
+
+            <h3>Your time.<br>Your experience.</h3>
+
+            <p>
+                Every visit begins with listening.
+                We look forward to welcoming you.
+            </p>
+
+            <div class="booking-feature">
+                <strong>01 — PERSONAL CARE</strong>
+                <span>Services selected around your preferences.</span>
+            </div>
+
+            <div class="booking-feature">
+                <strong>02 — EXPERT STYLING</strong>
+                <span>Professional techniques and thoughtful attention.</span>
+            </div>
+
+            <div class="booking-feature">
+                <strong>03 — COMFORT FIRST</strong>
+                <span>A calm and welcoming studio experience.</span>
+            </div>
+
+            <div class="booking-feature">
+                <strong>04 — APPOINTMENT REQUEST</strong>
+                <span>Your request remains pending until confirmed by the salon.</span>
+            </div>
+
+            <div class="booking-notice">
+                Submitting this form saves a demo request in your browser.
+                It does not guarantee an appointment or notify salon staff.
+            </div>
+
+        </aside>
+
+    </section>
+
+</main>
+
+
+<footer class="site-footer">
+
+    <a href="../index.html" class="brand brand-footer">
+        <span class="brand-mark">L</span>
+        <span>LUMIÈRE<small>BEAUTY STUDIO</small></span>
+    </a>
+
+    <p>Beauty, thoughtfully considered.</p>
+
+    <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html">Contact</a>
+    </div>
+
+    <small>© <span data-year></span> Lumière Beauty Studio. All rights reserved.</small>
+
+</footer>
+
+
+<script src="../js/script.js" defer></script>
+<script src="../js/assistant.js" defer></script>
+<script src="../js/booking.js" defer></script>
+
+<script>
+    // Preselect service when arriving from Services page
+
+    const params = new URLSearchParams(window.location.search);
+    const selectedService = params.get("service");
+    const serviceSelect = document.querySelector("#service");
+
+    if (selectedService && serviceSelect) {
+        const matchingOption = [...serviceSelect.options].find(
+            option => option.value.toLowerCase() === selectedService.toLowerCase()
+        );
+
+        if (matchingOption) {
+            serviceSelect.value = matchingOption.value;
+        }
+    }
+</script>
+
+</body>
+</html>

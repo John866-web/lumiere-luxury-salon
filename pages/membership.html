@@ -1,0 +1,684 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Membership & Rewards | LUMIÈRE</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+
+  <style>
+    .member-hero {
+      padding: 100px 8%;
+      text-align: center;
+      background: #eae3d8;
+    }
+
+    .member-hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(43px, 6vw, 76px);
+      font-weight: 400;
+      margin: 18px 0;
+    }
+
+    .member-hero p {
+      max-width: 600px;
+      margin: auto;
+      color: #706960;
+      line-height: 1.8;
+    }
+
+    .member-intro {
+      padding: 75px 8% 35px;
+      text-align: center;
+    }
+
+    .member-intro h2 {
+      font-family: var(--serif);
+      font-size: 42px;
+      font-weight: 400;
+      margin: 12px 0;
+    }
+
+    .member-intro p {
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .membership-grid {
+      padding: 35px 8% 90px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 23px;
+      max-width: 1450px;
+      margin: auto;
+    }
+
+    .membership-card {
+      padding: 38px 30px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      position: relative;
+      transition: transform .3s;
+    }
+
+    .membership-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .membership-card.featured {
+      background: #292720;
+      color: white;
+      border-color: #292720;
+    }
+
+    .plan-label {
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .membership-card h3 {
+      font-family: var(--serif);
+      font-size: 34px;
+      font-weight: 400;
+      margin: 20px 0 10px;
+    }
+
+    .plan-description {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+      min-height: 48px;
+    }
+
+    .featured .plan-description {
+      color: #c9c1b5;
+    }
+
+    .plan-price {
+      font-family: var(--serif);
+      font-size: 36px;
+      margin: 25px 0 5px;
+    }
+
+    .plan-period {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .featured .plan-period {
+      color: #c9c1b5;
+    }
+
+    .plan-divider {
+      border: none;
+      border-top: 1px solid var(--line);
+      margin: 25px 0;
+    }
+
+    .featured .plan-divider {
+      border-color: #555148;
+    }
+
+    .plan-benefits {
+      list-style: none;
+      display: grid;
+      gap: 17px;
+      margin-bottom: 30px;
+      font-size: 13px;
+    }
+
+    .plan-benefits li::before {
+      content: "✦";
+      color: var(--gold);
+      margin-right: 10px;
+    }
+
+    .plan-button {
+      width: 100%;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .featured .plan-button {
+      background: #b18b54;
+      color: white;
+    }
+
+    .popular-tag {
+      position: absolute;
+      top: -13px;
+      right: 20px;
+      background: #b18b54;
+      color: white;
+      padding: 7px 14px;
+      font-size: 10px;
+      letter-spacing: 1px;
+    }
+
+    .rewards-section {
+      padding: 85px 8%;
+      background: #292720;
+      color: white;
+      text-align: center;
+    }
+
+    .rewards-section h2 {
+      font-family: var(--serif);
+      font-size: 44px;
+      font-weight: 400;
+      margin: 15px 0;
+    }
+
+    .rewards-section > p {
+      color: #c9c1b5;
+      max-width: 570px;
+      margin: auto;
+      line-height: 1.8;
+    }
+
+    .rewards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+      max-width: 1100px;
+      margin: 55px auto 0;
+    }
+
+    .reward-item {
+      padding: 30px 20px;
+      border: 1px solid #555148;
+    }
+
+    .reward-icon {
+      font-size: 29px;
+      color: #c7a16b;
+      margin-bottom: 15px;
+    }
+
+    .reward-item h3 {
+      font-family: var(--serif);
+      font-size: 23px;
+      font-weight: 400;
+      margin-bottom: 10px;
+    }
+
+    .reward-item p {
+      color: #c9c1b5;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .membership-faq {
+      padding: 85px 8%;
+      max-width: 950px;
+      margin: auto;
+    }
+
+    .membership-faq h2 {
+      text-align: center;
+      font-family: var(--serif);
+      font-size: 40px;
+      font-weight: 400;
+      margin-bottom: 35px;
+    }
+
+    .faq-item {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .faq-item summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .faq-item p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+      margin-top: 14px;
+    }
+
+    .join-section {
+      padding: 80px 8%;
+      background: #eae3d8;
+    }
+
+    .join-box {
+      max-width: 650px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .join-box h2 {
+      font-family: var(--serif);
+      font-size: 42px;
+      font-weight: 400;
+      margin: 12px 0;
+    }
+
+    .join-box > p {
+      color: #706960;
+      line-height: 1.8;
+      margin-bottom: 30px;
+      font-size: 14px;
+    }
+
+    .join-form {
+      display: grid;
+      gap: 15px;
+      text-align: left;
+    }
+
+    .join-form label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 7px;
+    }
+
+    .join-form input,
+    .join-form select {
+      width: 100%;
+      padding: 15px;
+      border: 1px solid #d5cabc;
+      background: #fbf9f5;
+      color: #24221f;
+      font-family: var(--sans);
+      outline: none;
+    }
+
+    .join-form button {
+      width: 100%;
+      justify-content: center;
+      border: none;
+      cursor: pointer;
+    }
+
+    #membershipMessage {
+      display: none;
+      padding: 18px;
+      margin-top: 20px;
+      background: #fbf9f5;
+      color: #59472e;
+      font-size: 13px;
+      line-height: 1.8;
+      text-align: center;
+    }
+
+    @media(max-width: 950px) {
+      .membership-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .rewards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media(max-width: 600px) {
+      .membership-grid {
+        grid-template-columns: 1fr;
+        padding: 25px 6% 65px;
+      }
+
+      .member-intro,
+      .membership-faq {
+        padding: 60px 6%;
+      }
+
+      .member-intro h2,
+      .rewards-section h2,
+      .join-box h2 {
+        font-size: 34px;
+      }
+
+      .rewards-section,
+      .join-section {
+        padding: 65px 6%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <a href="../index.html" class="brand">
+      <span class="brand-mark">L</span>
+      <span>LUMIÈRE</span>
+    </a>
+
+    <nav class="main-nav" id="mainNav">
+      <a href="../index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="about.html">Our Story</a>
+      <a href="reviews.html">Reviews</a>
+      <a href="membership.html">Membership</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">◐</button>
+      <a href="booking.html" class="btn btn-small">Book Now</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="member-hero">
+    <span class="eyebrow">THE LUMIÈRE PRIVILEGE</span>
+    <h1>Beauty deserves <i>rewards.</i></h1>
+    <p>
+      A little appreciation for choosing us.
+      Discover exclusive privileges and thoughtful rewards
+      with the LUMIÈRE Membership experience.
+    </p>
+  </section>
+
+  <!-- INTRO -->
+  <section class="member-intro">
+    <span class="eyebrow">CHOOSE YOUR EXPERIENCE</span>
+    <h2>A membership that feels like you.</h2>
+    <p>Three levels. One beautiful experience.</p>
+  </section>
+
+  <!-- MEMBERSHIP PLANS -->
+  <section class="membership-grid">
+
+    <article class="membership-card">
+      <span class="plan-label">01 — THE BEGINNING</span>
+      <h3>Essential</h3>
+      <p class="plan-description">
+        A simple introduction to the LUMIÈRE experience.
+      </p>
+      <div class="plan-price">₹999</div>
+      <span class="plan-period">Illustrative annual membership price</span>
+      <hr class="plan-divider">
+
+      <ul class="plan-benefits">
+        <li>Member-only updates</li>
+        <li>Birthday appreciation offer</li>
+        <li>Access to member events</li>
+        <li>Personalised service suggestions</li>
+      </ul>
+
+      <button class="btn plan-button choose-plan" data-plan="Essential">
+        Choose Essential →
+      </button>
+    </article>
+
+    <article class="membership-card featured">
+      <span class="popular-tag">MOST POPULAR</span>
+      <span class="plan-label">02 — THE SIGNATURE</span>
+      <h3>Signature</h3>
+      <p class="plan-description">
+        More privileges for your regular beauty rituals.
+      </p>
+      <div class="plan-price">₹1,999</div>
+      <span class="plan-period">Illustrative annual membership price</span>
+      <hr class="plan-divider">
+
+      <ul class="plan-benefits">
+        <li>All Essential benefits</li>
+        <li>Priority appointment requests</li>
+        <li>Exclusive seasonal offers</li>
+        <li>Special member event invitations</li>
+        <li>Additional loyalty rewards</li>
+      </ul>
+
+      <button class="btn plan-button choose-plan" data-plan="Signature">
+        Choose Signature →
+      </button>
+    </article>
+
+    <article class="membership-card">
+      <span class="plan-label">03 — THE ELITE</span>
+      <h3>Elite</h3>
+      <p class="plan-description">
+        An elevated experience with added privileges.
+      </p>
+      <div class="plan-price">₹3,999</div>
+      <span class="plan-period">Illustrative annual membership price</span>
+      <hr class="plan-divider">
+
+      <ul class="plan-benefits">
+        <li>All Signature benefits</li>
+        <li>Dedicated appointment assistance</li>
+        <li>Exclusive premium experiences</li>
+        <li>Special occasion consultation</li>
+        <li>Elite member appreciation rewards</li>
+      </ul>
+
+      <button class="btn plan-button choose-plan" data-plan="Elite">
+        Choose Elite →
+      </button>
+    </article>
+
+  </section>
+
+  <!-- REWARDS -->
+  <section class="rewards-section">
+    <span class="eyebrow">THE REWARDS EXPERIENCE</span>
+    <h2>Every visit can mean more.</h2>
+    <p>
+      Discover a loyalty experience designed to appreciate
+      every visit, every milestone and every moment.
+    </p>
+
+    <div class="rewards-grid">
+
+      <div class="reward-item">
+        <div class="reward-icon">✦</div>
+        <h3>Earn Points</h3>
+        <p>
+          Collect loyalty points on eligible salon services
+          under the membership programme.
+        </p>
+      </div>
+
+      <div class="reward-item">
+        <div class="reward-icon">♕</div>
+        <h3>Unlock Privileges</h3>
+        <p>
+          Explore exclusive experiences and benefits
+          based on your membership tier.
+        </p>
+      </div>
+
+      <div class="reward-item">
+        <div class="reward-icon">♡</div>
+        <h3>Feel Appreciated</h3>
+        <p>
+          Enjoy birthday surprises, special offers
+          and thoughtful member experiences.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="membership-faq">
+    <span class="eyebrow">GOOD TO KNOW</span>
+    <h2>Membership FAQs</h2>
+
+    <details class="faq-item">
+      <summary>How can I become a member?</summary>
+      <p>
+        Select a membership plan and complete the
+        membership enquiry form below.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Can I change my membership plan?</summary>
+      <p>
+        Plan changes can be handled according to the
+        salon's actual membership terms and conditions.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>How do loyalty points work?</summary>
+      <p>
+        Points can be awarded for eligible purchases
+        according to the salon's published loyalty policy.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Can I cancel my membership?</summary>
+      <p>
+        Cancellation and refund policies should be
+        confirmed with the salon before joining.
+      </p>
+    </details>
+  </section>
+
+  <!-- JOIN FORM -->
+  <section class="join-section" id="join">
+    <div class="join-box">
+      <span class="eyebrow">BECOME A MEMBER</span>
+      <h2>Your LUMIÈRE journey begins here.</h2>
+      <p>
+        Choose your preferred membership and submit
+        your details to create a demo membership request.
+      </p>
+
+      <form class="join-form" id="membershipForm">
+
+        <div>
+          <label for="memberName">Full Name</label>
+          <input type="text" id="memberName" placeholder="Enter your name" required>
+        </div>
+
+        <div>
+          <label for="memberEmail">Email Address</label>
+          <input type="email" id="memberEmail" placeholder="Enter your email" required>
+        </div>
+
+        <div>
+          <label for="memberPhone">Phone Number</label>
+          <input type="tel" id="memberPhone" placeholder="10-digit mobile number" pattern="[0-9]{10}" required>
+        </div>
+
+        <div>
+          <label for="memberPlan">Select Membership</label>
+          <select id="memberPlan" required>
+            <option value="">Choose your plan</option>
+            <option value="Essential">Essential</option>
+            <option value="Signature">Signature</option>
+            <option value="Elite">Elite</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn">Join LUMIÈRE →</button>
+
+      </form>
+
+      <div id="membershipMessage" role="status"></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="brand brand-footer">
+      <span class="brand-mark">L</span>
+      <span>LUMIÈRE</span>
+    </div>
+
+    <p>Beauty is a ritual. Make it yours.</p>
+
+    <div class="footer-links">
+      <a href="../index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="reviews.html">Reviews</a>
+      <a href="contact.html">Contact</a>
+    </div>
+
+    <p class="copyright">
+      © <span data-year></span> LUMIÈRE Salon. All rights reserved.
+    </p>
+  </footer>
+
+  <script src="../js/script.js" defer></script>
+  <script src="../js/assistant.js" defer></script>
+
+  <script>
+    const planButtons = document.querySelectorAll(".choose-plan");
+    const planSelect = document.getElementById("memberPlan");
+
+    planButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        planSelect.value = button.dataset.plan;
+        document.getElementById("join").scrollIntoView({
+          behavior: "smooth"
+        });
+      });
+    });
+
+    const membershipForm = document.getElementById("membershipForm");
+    const membershipMessage = document.getElementById("membershipMessage");
+
+    membershipForm.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const name = document.getElementById("memberName").value.trim();
+      const phone = document.getElementById("memberPhone").value.trim();
+      const email = document.getElementById("memberEmail").value.trim();
+      const plan = planSelect.value;
+
+      if (!/^[0-9]{10}$/.test(phone)) {
+        membershipMessage.style.display = "block";
+        membershipMessage.textContent = "Please enter a valid 10-digit phone number.";
+        return;
+      }
+
+      const memberId = "LUM-M-" + Date.now().toString().slice(-7);
+
+      const member = {
+        id: memberId,
+        name: name,
+        email: email,
+        phone: phone,
+        plan: plan,
+        status: "Demo request"
+      };
+
+      const existingMembers = JSON.parse(
+        localStorage.getItem("lumiereMembers") || "[]"
+      );
+
+      existingMembers.push(member);
+
+      localStorage.setItem(
+        "lumiereMembers",
+        JSON.stringify(existingMembers)
+      );
+
+      membershipMessage.style.display = "block";
+      membershipMessage.innerHTML =
+        "<strong>Welcome to LUMIÈRE, " + name + "!</strong><br>" +
+        "Demo Membership ID: " + memberId + "<br>" +
+        "Selected Plan: " + plan + "<br>" +
+        "Your demo request has been saved in this browser.";
+
+      membershipForm.reset();
+    });
+  </script>
+
+</body>
+</html>

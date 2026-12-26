@@ -1,0 +1,910 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | LUMIÈRE</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #f5f2ec;
+      --paper: #fffefa;
+      --ink: #27251f;
+      --muted: #858078;
+      --line: #e7e1d7;
+      --gold: #a8875c;
+      --dark: #27251f;
+      --green: #477c5a;
+      --red: #b45d50;
+      --shadow: 0 8px 30px rgba(0,0,0,.035);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    button, input {
+      font: inherit;
+    }
+
+    .dashboard {
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    /* SIDEBAR */
+
+    .sidebar {
+      background: var(--dark);
+      color: white;
+      padding: 30px 20px;
+      min-height: 100vh;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 5px 10px 35px;
+      font-family: 'Playfair Display', serif;
+      font-size: 23px;
+      letter-spacing: 2px;
+    }
+
+    .logo-mark {
+      width: 38px;
+      height: 38px;
+      border: 1px solid #b18b54;
+      color: #c6a36d;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+    }
+
+    .sidebar-label {
+      color: #918b80;
+      font-size: 10px;
+      letter-spacing: 2px;
+      padding: 15px 12px;
+    }
+
+    .side-link {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 13px 14px;
+      margin: 5px 0;
+      border-radius: 5px;
+      color: #c7c1b7;
+      text-decoration: none;
+      font-size: 13px;
+      transition: .2s;
+    }
+
+    .side-link:hover,
+    .side-link.active {
+      background: #3b382f;
+      color: #d7b47d;
+    }
+
+    .side-icon {
+      width: 20px;
+      text-align: center;
+      font-size: 17px;
+    }
+
+    .sidebar-bottom {
+      position: absolute;
+      bottom: 25px;
+      left: 20px;
+      right: 20px;
+      border-top: 1px solid #49463e;
+      padding-top: 20px;
+    }
+
+    .sidebar-bottom a {
+      color: #c7c1b7;
+      text-decoration: none;
+      font-size: 12px;
+    }
+
+    /* MAIN */
+
+    .main-content {
+      padding: 32px 38px;
+      min-width: 0;
+      max-width: 1600px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 38px;
+    }
+
+    .topbar h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 35px;
+      font-weight: 400;
+    }
+
+    .topbar p {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 7px;
+    }
+
+    .admin-profile {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .admin-avatar {
+      width: 43px;
+      height: 43px;
+      background: #e7dccb;
+      color: #8a6c45;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+    }
+
+    .admin-profile strong {
+      font-size: 12px;
+      display: block;
+    }
+
+    .admin-profile small {
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .section-heading h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 23px;
+      font-weight: 400;
+    }
+
+    .section-heading span {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* STATS */
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-bottom: 38px;
+    }
+
+    .stat-card {
+      background: var(--paper);
+      padding: 23px;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .stat-top {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 12px;
+      gap: 10px;
+    }
+
+    .stat-icon {
+      color: var(--gold);
+      font-size: 20px;
+    }
+
+    .stat-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 34px;
+      margin-top: 18px;
+    }
+
+    .stat-note {
+      color: var(--muted);
+      font-size: 10px;
+      margin-top: 5px;
+    }
+
+    /* PANELS */
+
+    .panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      padding: 25px;
+      margin-bottom: 30px;
+      min-width: 0;
+    }
+
+    .panel-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 22px;
+    }
+
+    .panel-heading h2 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 400;
+      font-size: 23px;
+    }
+
+    .panel-heading p {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 5px;
+    }
+
+    .table-tools {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .table-tools input {
+      width: 100%;
+      max-width: 300px;
+      padding: 11px 13px;
+      border: 1px solid var(--line);
+      outline: none;
+      background: white;
+      font-size: 12px;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      min-width: 650px;
+      text-align: left;
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 14px 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    td {
+      padding: 16px 12px;
+      border-bottom: 1px solid var(--line);
+      font-size: 12px;
+    }
+
+    .customer-name {
+      font-weight: 600;
+    }
+
+    .customer-email {
+      color: var(--muted);
+      font-size: 10px;
+      margin-top: 4px;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 30px;
+      background: #eee9df;
+      color: #806b4c;
+      font-size: 10px;
+    }
+
+    .status.confirmed {
+      background: #e3eee5;
+      color: var(--green);
+    }
+
+    .status.pending {
+      background: #f4ecdc;
+      color: #997342;
+    }
+
+    .status.completed {
+      background: #e8e9ef;
+      color: #656b8c;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 35px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* BOTTOM GRID */
+
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .mini-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 25px;
+      min-width: 0;
+    }
+
+    .mini-card h2 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 400;
+      font-size: 22px;
+      margin-bottom: 20px;
+    }
+
+    .member-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 12px;
+    }
+
+    .member-row small {
+      display: block;
+      color: var(--muted);
+      margin-top: 5px;
+      font-size: 10px;
+    }
+
+    .member-plan {
+      color: var(--gold);
+      font-size: 11px;
+    }
+
+    .refresh-button {
+      padding: 10px 15px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      background: transparent;
+      cursor: pointer;
+      font-size: 11px;
+    }
+
+    .refresh-button:hover {
+      background: var(--gold);
+      color: white;
+    }
+
+    .footer-note {
+      color: var(--muted);
+      font-size: 10px;
+      text-align: center;
+      padding: 30px 0 10px;
+      line-height: 1.8;
+    }
+
+    @media(max-width: 1100px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .dashboard {
+        grid-template-columns: 210px minmax(0, 1fr);
+      }
+
+      .main-content {
+        padding: 25px;
+      }
+    }
+
+    @media(max-width: 760px) {
+      .dashboard {
+        display: block;
+      }
+
+      .sidebar {
+        position: relative;
+        min-height: auto;
+        height: auto;
+        padding: 15px;
+      }
+
+      .logo {
+        padding: 5px 5px 15px;
+      }
+
+      .sidebar-label,
+      .sidebar-bottom {
+        display: none;
+      }
+
+      .sidebar nav {
+        display: flex;
+        overflow-x: auto;
+        gap: 5px;
+      }
+
+      .side-link {
+        white-space: nowrap;
+        padding: 10px;
+      }
+
+      .main-content {
+        padding: 25px 16px;
+      }
+
+      .bottom-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media(max-width: 480px) {
+      .stats-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .stat-card {
+        padding: 15px;
+      }
+
+      .stat-value {
+        font-size: 27px;
+      }
+
+      .topbar h1 {
+        font-size: 27px;
+      }
+
+      .admin-profile div:last-child {
+        display: none;
+      }
+
+      .panel {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <div class="logo">
+      <span class="logo-mark">L</span>
+      <span>LUMIÈRE</span>
+    </div>
+
+    <p class="sidebar-label">WORKSPACE</p>
+
+    <nav>
+      <a href="#overview" class="side-link active">
+        <span class="side-icon">⌂</span> Overview
+      </a>
+
+      <a href="#bookings" class="side-link">
+        <span class="side-icon">▣</span> Bookings
+      </a>
+
+      <a href="#members" class="side-link">
+        <span class="side-icon">♙</span> Members
+      </a>
+
+      <a href="#analytics" class="side-link">
+        <span class="side-icon">▥</span> Analytics
+      </a>
+    </nav>
+
+    <p class="sidebar-label">WEBSITE</p>
+
+    <nav>
+      <a href="../index.html" class="side-link">
+        <span class="side-icon">↗</span> View Website
+      </a>
+
+      <a href="booking.html" class="side-link">
+        <span class="side-icon">＋</span> New Booking
+      </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <a href="../index.html">← Back to website</a>
+    </div>
+
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content" id="overview">
+
+    <header class="topbar">
+      <div>
+        <h1>Good day, Admin.</h1>
+        <p>Here's what's happening at your salon today.</p>
+      </div>
+
+      <div class="admin-profile">
+        <div class="admin-avatar">L</div>
+        <div>
+          <strong>Salon Administrator</strong>
+          <small>Dashboard Demo</small>
+        </div>
+      </div>
+    </header>
+
+    <!-- STATISTICS -->
+    <section>
+      <div class="section-heading">
+        <h2>Business Overview</h2>
+        <span id="currentDate"></span>
+      </div>
+
+      <div class="stats-grid">
+
+        <article class="stat-card">
+          <div class="stat-top">
+            Total Bookings
+            <span class="stat-icon">▣</span>
+          </div>
+          <div class="stat-value" id="totalBookings">0</div>
+          <p class="stat-note">All saved booking requests</p>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-top">
+            Total Members
+            <span class="stat-icon">♙</span>
+          </div>
+          <div class="stat-value" id="totalMembers">0</div>
+          <p class="stat-note">Saved membership requests</p>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-top">
+            Pending Bookings
+            <span class="stat-icon">◷</span>
+          </div>
+          <div class="stat-value" id="pendingBookings">0</div>
+          <p class="stat-note">Requests awaiting confirmation</p>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-top">
+            Membership Value
+            <span class="stat-icon">₹</span>
+          </div>
+          <div class="stat-value" id="membershipValue">₹0</div>
+          <p class="stat-note">Illustrative plan value of requests</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- BOOKINGS -->
+    <section class="panel" id="bookings">
+
+      <div class="panel-heading">
+        <div>
+          <h2>Recent Bookings</h2>
+          <p>Booking requests stored in this browser.</p>
+        </div>
+
+        <button class="refresh-button" id="refreshButton">
+          ↻ Refresh
+        </button>
+      </div>
+
+      <div class="table-tools">
+        <input
+          type="search"
+          id="bookingSearch"
+          placeholder="Search customer or service..."
+        >
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Customer</th>
+              <th>Service</th>
+              <th>Date</th>
+              <th>Time</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+
+          <tbody id="bookingTable"></tbody>
+        </table>
+      </div>
+
+    </section>
+
+    <!-- MEMBERS AND ANALYTICS -->
+    <div class="bottom-grid">
+
+      <section class="mini-card" id="members">
+        <h2>Recent Members</h2>
+        <div id="memberList"></div>
+      </section>
+
+      <section class="mini-card" id="analytics">
+        <h2>Membership Insights</h2>
+
+        <div class="member-row">
+          <span>Essential Members</span>
+          <strong id="essentialCount">0</strong>
+        </div>
+
+        <div class="member-row">
+          <span>Signature Members</span>
+          <strong id="signatureCount">0</strong>
+        </div>
+
+        <div class="member-row">
+          <span>Elite Members</span>
+          <strong id="eliteCount">0</strong>
+        </div>
+
+        <div class="member-row">
+          <span>Total Membership Requests</span>
+          <strong id="allMemberCount">0</strong>
+        </div>
+
+      </section>
+
+    </div>
+
+    <p class="footer-note">
+      LUMIÈRE ADMIN DASHBOARD · DEMONSTRATION VERSION<br>
+      Data is stored locally in your browser. This is not a secure
+      production admin system.
+    </p>
+
+  </main>
+
+</div>
+
+<script>
+  // Read demo data from browser storage
+
+  const planPrices = {
+    Essential: 999,
+    Signature: 1999,
+    Elite: 3999
+  };
+
+  function getBookings() {
+    try {
+      const data = JSON.parse(
+        localStorage.getItem("lumiereBookings") || "[]"
+      );
+      return Array.isArray(data) ? data : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function getMembers() {
+    try {
+      const data = JSON.parse(
+        localStorage.getItem("lumiereMembers") || "[]"
+      );
+      return Array.isArray(data) ? data : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function safeText(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    })[char]);
+  }
+
+  function getStatusClass(status) {
+    const value = String(status || "Pending").toLowerCase();
+
+    if (value.includes("confirm")) return "confirmed";
+    if (value.includes("complete")) return "completed";
+
+    return "pending";
+  }
+
+  function renderDashboard() {
+    const bookings = getBookings();
+    const members = getMembers();
+
+    document.getElementById("totalBookings").textContent =
+      bookings.length;
+
+    document.getElementById("totalMembers").textContent =
+      members.length;
+
+    const pending = bookings.filter(booking => {
+      const status = String(booking.status || "Pending").toLowerCase();
+      return !status.includes("confirm") &&
+             !status.includes("complete");
+    }).length;
+
+    document.getElementById("pendingBookings").textContent = pending;
+
+    const membershipValue = members.reduce((total, member) => {
+      return total + (planPrices[member.plan] || 0);
+    }, 0);
+
+    document.getElementById("membershipValue").textContent =
+      "₹" + membershipValue.toLocaleString("en-IN");
+
+    const countPlan = plan =>
+      members.filter(member => member.plan === plan).length;
+
+    document.getElementById("essentialCount").textContent =
+      countPlan("Essential");
+
+    document.getElementById("signatureCount").textContent =
+      countPlan("Signature");
+
+    document.getElementById("eliteCount").textContent =
+      countPlan("Elite");
+
+    document.getElementById("allMemberCount").textContent =
+      members.length;
+
+    renderBookings(bookings);
+    renderMembers(members);
+  }
+
+  function renderBookings(bookings) {
+    const table = document.getElementById("bookingTable");
+
+    if (!bookings.length) {
+      table.innerHTML = `
+        <tr>
+          <td colspan="5" class="empty-state">
+            No booking requests yet. New demo bookings will appear here.
+          </td>
+        </tr>
+      `;
+      return;
+    }
+
+    table.innerHTML = bookings.slice().reverse().map(booking => {
+      const status = booking.status || "Pending";
+
+      return `
+        <tr>
+          <td>
+            <div class="customer-name">
+              ${safeText(booking.name || "Customer")}
+            </div>
+            <div class="customer-email">
+              ${safeText(booking.email || "")}
+            </div>
+          </td>
+
+          <td>${safeText(booking.service || "Not specified")}</td>
+          <td>${safeText(booking.date || "—")}</td>
+          <td>${safeText(booking.time || "—")}</td>
+          <td>
+            <span class="status ${getStatusClass(status)}">
+              ${safeText(status)}
+            </span>
+          </td>
+        </tr>
+      `;
+    }).join("");
+  }
+
+  function renderMembers(members) {
+    const list = document.getElementById("memberList");
+
+    if (!members.length) {
+      list.innerHTML = `
+        <div class="empty-state">
+          No membership requests yet.
+        </div>
+      `;
+      return;
+    }
+
+    list.innerHTML = members.slice().reverse().slice(0, 5).map(member => `
+      <div class="member-row">
+        <div>
+          <strong>${safeText(member.name || "Member")}</strong>
+          <small>${safeText(member.email || "")}</small>
+        </div>
+        <span class="member-plan">
+          ${safeText(member.plan || "—")}
+        </span>
+      </div>
+    `).join("");
+  }
+
+  // Booking search
+
+  document.getElementById("bookingSearch").addEventListener(
+    "input",
+    function() {
+      const query = this.value.toLowerCase();
+
+      const filtered = getBookings().filter(booking => {
+        return [
+          booking.name,
+          booking.email,
+          booking.service
+        ].some(value =>
+          String(value || "").toLowerCase().includes(query)
+        );
+      });
+
+      renderBookings(filtered);
+    }
+  );
+
+  // Refresh dashboard
+
+  document.getElementById("refreshButton").addEventListener(
+    "click",
+    renderDashboard
+  );
+
+  // Date
+
+  document.getElementById("currentDate").textContent =
+    new Date().toLocaleDateString("en-IN", {
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    });
+
+  // Initial dashboard load
+
+  renderDashboard();
+</script>
+
+</body>
+</html>
